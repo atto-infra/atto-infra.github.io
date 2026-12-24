@@ -28,3 +28,11 @@ Most executable infrastructure will initially be written in Rust. Progressively 
 ## Contributing
 
 Use pull requests and identify AI model/flavor in commits and PR metadata. Preserve access boundaries and require review before merging. Build instructions will follow implementation.
+
+## Language-native durable computing and self-hosting
+
+Integrate public Atto core/std-library contracts defined in atto-spec; support public architecture and evidence-based claims. Stable typed actor identities partition computation and persistent state independently of physical placement. Support local execution first, then self-hosted multi-node sharding, fenced migration and recovery without application rewrites or hidden weakening of failure guarantees. Per-actor SQLite, incremental LTX or equivalent replication via atto-sqlite-replication.rs, local disk, bucket adapters (S3/R2/GCS and others via atto-storage-buckets.rs), and peer replication are optional explicit durability profiles. Distinguish sharding, replication and ownership. No mandatory Kubernetes, OCI, external database or collector; integrate into a single-binary distribution where applicable. Reuse public open-infra mechanisms rather than duplicate them; public components never require private infrastructure.
+
+## Implementation and telemetry gates
+
+Rust first, progressively adopt Atto; full AOT, zero-GC capable deterministic reclamation, no interpreter fallback; JIT only for optimization/instrumentation. Python is blacklisted in source, tests, scripts, build and CI; enforce automatically. Pin dependencies, use least privilege, record AI provenance and qualify negative tests, cancellation and bounded resources. Use atto-telemetry.rs for bounded OpenTelemetry where applicable; propagate W3C context, link durable segments, redact secrets, bound cardinality and isolate tenants. Optional OTLP export must not compromise correctness. Distinguish planned, implemented and verified capabilities.
